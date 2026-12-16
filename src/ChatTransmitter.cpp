@@ -361,7 +361,11 @@ namespace ModChatTransmitter
             {
                 HandleCommand(data.at("id").get<std::string>(), data.at("command").get<std::string>());
             }
-            // raw SQL "query" messages are not accepted (Temucraft): the bot reads the database with its own read-only user
+            else if (message == "query")
+            {
+                // Raw SQL "query" messages are not run any more; answer so the bot does not wait for a result
+                QueueRequest(new Requests::QueryResult(data.value("id", std::string()), false, "Raw SQL queries are turned off in mod-chat-transmitter."));
+            }
             else if (message == "relayChat")
             {
                 HandleRelay(data);
